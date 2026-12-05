@@ -1,0 +1,49 @@
+name: Student Management CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Project Files
+        run: |
+          test -f index.html
+          test -f registration.html
+          test -f students.html
+          test -f profile.html
+          test -f contact.html
+          test -f css/style.css
+          test -f js/script.js
+
+          echo "All project files are available."
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript Syntax
+        run: node --check js/script.js
+
+      - name: CI Completed
+        run: echo "Student Management CI completed successfully!"
